@@ -1314,3 +1314,11 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .al-body h3 { margin: 0 0 10px; font-size: 1.15rem; color: var(--navy); line-height: 1.3; }
 .al-body .fam-more { margin-top: auto; }
 html.dark .al-body h3 { color: var(--head); }
+/* tutores en modo oscuro: cuaderno oscuro con cuadrícula suave y etiquetas en sus colores */
+html.dark .tutor { background-color: #23262e; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); }
+html.dark .nt { color: #1f2430; border-color: #15171c; }
+html.dark .nt::before { border-right-color: #15171c; }
+html.dark .nt1 { background-color: #e7b3d9; }
+html.dark .nt2 { background-color: #a6e3cf; }
+html.dark .spark { color: #dcae5a; }
+html.dark .tutor small { color: #9aa3b2; }
