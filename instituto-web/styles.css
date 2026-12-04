@@ -769,3 +769,15 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .video-alt { margin: 12px 0 50px; }
 .video-alt a { font-weight: 800; color: var(--coral); }
 @media (max-width: 760px) { .sv-grid { grid-template-columns: 1fr; } .sv-box { padding: 22px 18px; } }
+
+/* Becas y ayudas */
+.becas { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 720px; margin: 0 auto 56px; padding: 40px 28px; text-align: center; text-decoration: none; border-top: 6px solid var(--sun); transition: transform .45s var(--bounce); }
+.becas:hover { transform: translateY(-6px) rotate(-.6deg); }
+.becas-ico { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 24px; background: #fff4d6; font-size: 2.4rem; transform: rotate(-6deg); animation: bob 3.5s ease-in-out infinite; }
+.becas h2 { margin: 0; color: var(--navy); font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+.becas-orgs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.becas-orgs span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--cream); border: 2px solid #f0e6d2; color: var(--navy); font-weight: 700; font-size: .92rem; }
+.becas-orgs i { display: inline-block; width: 22px; height: 15px; border-radius: 3px; flex: none; }
+.flag-es { background: linear-gradient(#c60b1e 25%, #ffc400 25% 75%, #c60b1e 75%); }
+.flag-and { background: linear-gradient(#007a33 33.3%, #fff 33.3% 66.6%, #007a33 66.6%); box-shadow: inset 0 0 0 1px #d8e2da; }
+.becas .btn { margin-top: 8px; }
