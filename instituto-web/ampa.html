@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204w">
+  <link rel="stylesheet" href="styles.css?v=20261204x">
 </head>
 <body class="pg-organizacion">
 
@@ -92,11 +92,42 @@
       <svg class="wave wave-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120-40 240-56 360-40s240 64 360 64 240-48 360-64 240 0 360 32v64H0z"/></svg>
     </section>
     <section class="wrap article">
-      <article class="card block reveal" style="--accent: var(--mint)">
-        <h2>AMPA</h2>
-        <p>Asociación de Madres y Padres del Alumnado.</p>
-        <div class="pending-note"><span>📎</span><span>El contenido de este apartado se está trasladando desde la web anterior.</span></div>
-      </article>
+      <div class="ampa-intro">
+        <a class="ampa-poster reveal" href="assets/img/ampa-cartel.webp" data-lightbox="ampa" data-caption="AMPA · IES “Nuestra Señora de Alharilla”">
+          <img src="assets/img/ampa-cartel.webp" alt="Cartel del AMPA del IES Nuestra Señora de Alharilla con una familia ilustrada" loading="lazy">
+        </a>
+        <article class="card ampa-letter reveal">
+          <span class="ampa-hi">👋</span>
+          <p class="lead"><strong>Queridas familias,</strong></p>
+          <p>Desde la Asociación de Madres y Padres del Alumnado (AMPA) os damos la bienvenida a este nuevo año académico. Trabajar juntos por la educación y el bienestar de nuestros hijos e hijas es nuestro principal objetivo, y vuestra participación es fundamental para conseguirlo.</p>
+          <p>Hemos preparado un documento informativo descargable donde podréis consultar toda la información detallada sobre nuestra labor y el proceso de asociación.</p>
+          <a class="btn doc-dl" href="#" data-pending style="--accent: var(--lilac)"><span class="doc-ico"><svg viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg></span> Descargar documento AMPA <small>PDF</small></a>
+          <div class="ampa-pres">
+            <span class="cs-av" style="--accent: var(--lilac)">MR</span>
+            <span><small>Presidenta</small><b>D.ª María Reyes González Ruíz</b></span>
+          </div>
+        </article>
+      </div>
+
+      <div class="sec-title reveal">
+        <span class="badge-year">¿Hablamos?</span>
+        <h2>Contacta con nosotros</h2>
+      </div>
+      <form class="card ampa-form reveal" onsubmit="return false" aria-describedby="ampa-soon">
+        <fieldset disabled>
+          <div class="af-row">
+            <label>Nombre<input type="text" autocomplete="off"></label>
+            <label>Email<input type="email" placeholder="@" autocomplete="off"></label>
+          </div>
+          <div class="af-row">
+            <label>Número de teléfono<input type="tel" autocomplete="off"></label>
+            <label>Fecha<input type="date"></label>
+          </div>
+          <label>Comentarios<textarea rows="5"></textarea></label>
+          <button class="btn" type="submit">Enviar <span>→</span></button>
+        </fieldset>
+        <p class="login-soon" id="ampa-soon"><span>🛠️</span> El formulario de contacto se activará cuando la nueva web esté en funcionamiento.</p>
+      </form>
       <div class="related reveal">
         <h3>Más en Organización</h3>
         <div class="related-grid">
@@ -132,6 +163,6 @@
 
   <button class="to-top" data-to-top aria-label="Volver arriba">↑</button>
 
-  <script defer src="main.js?v=20261204w"></script>
+  <script defer src="main.js?v=20261204x"></script>
 </body>
 </html>

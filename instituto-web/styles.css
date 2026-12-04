@@ -860,3 +860,26 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .cs-list small { display: block; text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; font-weight: 800; color: var(--muted); }
 .cs-list b { color: var(--navy); font-size: .98rem; line-height: 1.25; }
 @media (max-width: 760px) { .cs-groups { grid-template-columns: 1fr; } .cs-group { padding: 20px 16px; } }
+
+/* AMPA */
+.ampa-intro { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 34px; align-items: start; margin-bottom: 56px; }
+.ampa-poster { display: block; border-radius: var(--radius); overflow: hidden; border: 6px solid #fff; box-shadow: var(--shadow); transform: rotate(-2.5deg); cursor: zoom-in; transition: transform .45s var(--bounce); }
+.ampa-poster:hover { transform: rotate(0) scale(1.02); }
+.ampa-poster img { display: block; width: 100%; height: auto; }
+.ampa-letter { position: relative; padding: 32px; border-top: 6px solid var(--lilac); }
+.ampa-letter p { color: var(--muted); }
+.ampa-letter .lead strong { color: var(--navy); font-size: 1.3rem; }
+.ampa-hi { position: absolute; right: 22px; top: 18px; font-size: 2.2rem; animation: bob 3s ease-in-out infinite; }
+.ampa-letter .doc-dl { margin: 8px 0 0; }
+.ampa-pres { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 14px 16px; border-radius: 18px; background: #efeafb; }
+.ampa-pres small { display: block; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 800; color: var(--muted); }
+.ampa-pres b { color: var(--navy); font-size: 1.05rem; }
+.ampa-form { max-width: 820px; margin: 24px 0 56px; padding: 30px; border-top: 6px solid var(--lilac); }
+.ampa-form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 14px; }
+.af-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ampa-form label { display: grid; gap: 6px; font-weight: 800; color: var(--navy); }
+.ampa-form input, .ampa-form textarea { width: 100%; padding: 13px 14px; border-radius: 14px; border: 2px solid #e3e8f0; background: var(--cream); font: inherit; color: var(--navy); resize: vertical; }
+.ampa-form fieldset[disabled] input, .ampa-form fieldset[disabled] textarea { opacity: .75; }
+.ampa-form .btn { justify-self: start; }
+.ampa-form fieldset[disabled] .btn { opacity: .6; cursor: not-allowed; }
+@media (max-width: 760px) { .ampa-intro, .af-row { grid-template-columns: 1fr; } .ampa-poster { max-width: 340px; margin: 0 auto; } .ampa-letter, .ampa-form { padding: 22px 18px; } }
