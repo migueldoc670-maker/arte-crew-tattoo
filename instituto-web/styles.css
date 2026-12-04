@@ -1071,3 +1071,6 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .ol-list a:hover { text-decoration: underline; }
 .ol-tips { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .ol-tips li { background: var(--cream); align-items: center; }
+/* no ampliar las imágenes por encima de su tamaño real */
+.nd-img { width: 100%; }
+.nd-poster { max-width: min(100%, 339px); }
