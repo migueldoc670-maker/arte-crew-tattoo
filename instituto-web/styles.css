@@ -1027,3 +1027,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .pillar-emoji { width: 104px; height: 104px; border-radius: 30px; }
 .pillar-char { width: 88%; height: 88%; display: block; }
 @media (max-width: 640px) { .pillar-emoji { width: 88px; height: 88px; } }
+.q-sky .quick-emoji { --blob: #c4e2f7; --edge: #a9d2f0; --fg: var(--sky); }
+.q-sun .quick-emoji { --blob: #ffe7a0; --edge: #ffd968; --fg: #c98d00; }
+.q-mint .quick-emoji { --blob: #bdeedb; --edge: #97dfc2; --fg: #23936b; }
+.quick-emoji .pillar-char { width: 90%; height: 90%; }
