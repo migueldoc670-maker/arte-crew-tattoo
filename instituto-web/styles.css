@@ -908,3 +908,5 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .er-cta img { width: 100%; height: auto; border-radius: 16px; background: #fff; }
 .er-cta p { margin: 0 0 14px; color: var(--navy); }
 @media (max-width: 640px) { .er-cta { grid-template-columns: 1fr; text-align: center; } .er-cta img { max-width: 240px; margin: 0 auto; } .er-story { padding: 26px 18px; } .er-wordmark { height: 48px; } }
+.dd-panel .dd-group { display: flex; align-items: center; gap: 12px; padding: 9px 12px 4px; font-weight: 800; color: var(--navy); cursor: default; }
+.dd-panel .dd-group span { width: 30px; height: 30px; border-radius: 10px; background: var(--sky-soft); display: grid; place-items: center; font-size: 1rem; flex: none; }
