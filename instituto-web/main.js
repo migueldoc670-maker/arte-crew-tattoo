@@ -32,7 +32,7 @@
 
   /* Aparición al entrar en pantalla (con red de seguridad) */
   function initReveal() {
-    var items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    var items = Array.prototype.slice.call(document.querySelectorAll(".reveal, .pop"));
     if (!items.length) return;
     var showAll = function () { items.forEach(function (el) { el.classList.add("is-in"); }); };
     if (!("IntersectionObserver" in window)) { showAll(); return; }
@@ -43,6 +43,7 @@
         var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
         el.style.transitionDelay = Math.min(siblings, 5) * 80 + "ms";
         el.classList.add("is-in");
+        setTimeout(function () { el.style.transitionDelay = ""; }, 1300);
         io.unobserve(el);
       });
     }, { threshold: 0.05, rootMargin: "0px 0px -5% 0px" });
@@ -87,6 +88,51 @@
     var next = document.querySelector("[data-news-next]");
     if (prev) prev.addEventListener("click", function () { move(-1); });
     if (next) next.addEventListener("click", function () { move(1); });
+
+    /* Puntos indicadores */
+    var dotsBox = document.querySelector("[data-news-dots]");
+    var cards = track.querySelectorAll(".news-card");
+    if (!dotsBox || !cards.length || dotsBox.children.length > 0) return;
+    var dots = Array.prototype.map.call(cards, function (card, i) {
+      var d = document.createElement("button");
+      d.setAttribute("aria-label", "Noticia " + (i + 1));
+      d.addEventListener("click", function () { track.scrollTo({ left: card.offsetLeft - track.offsetLeft - 6, behavior: "smooth" }); });
+      dotsBox.appendChild(d);
+      return d;
+    });
+    var update = function () {
+      var idx = 0, best = Infinity;
+      Array.prototype.forEach.call(cards, function (c, i) {
+        var dist = Math.abs(c.offsetLeft - track.offsetLeft - track.scrollLeft);
+        if (dist < best) { best = dist; idx = i; }
+      });
+      dots.forEach(function (d, i) { d.classList.toggle("on", i === idx); });
+    };
+    update();
+    track.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
+  }
+
+  /* Dibujitos que se mueven un poco con el ratón */
+  function initDoodles() {
+    var box = document.querySelector("[data-doodles]");
+    if (!box || !window.matchMedia("(hover: hover)").matches) return;
+    var items = box.querySelectorAll(".doodle");
+    window.addEventListener("mousemove", function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 2;
+      var y = (e.clientY / window.innerHeight - 0.5) * 2;
+      Array.prototype.forEach.call(items, function (el, i) {
+        var depth = 8 + (i % 4) * 7;
+        el.style.translate = (x * depth) + "px " + (y * depth) + "px";
+      });
+    }, { passive: true });
+  }
+
+  /* Botón volver arriba */
+  function initToTop() {
+    var btn = document.querySelector("[data-to-top]");
+    if (!btn) return;
+    window.addEventListener("scroll", function () { btn.classList.toggle("show", window.scrollY > 700); }, { passive: true });
+    btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
   /* Parallax suave de la foto de portada */
@@ -135,6 +181,8 @@
     safe(initCounters, "counters");
     safe(initNews, "news");
     safe(initParallax, "parallax");
+    safe(initDoodles, "doodles");
+    safe(initToTop, "to-top");
     safe(initYear, "year");
     safe(initPending, "pending");
   }

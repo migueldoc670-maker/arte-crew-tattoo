@@ -5,33 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Docentes · IES Nuestra Señora de Alharilla</title>
   <meta name="description" content="Información de interés para los docentes. IES Nuestra Señora de Alharilla, Porcuna.">
-  <meta name="theme-color" content="#13284b">
+  <meta name="theme-color" content="#2f86c4">
   <link rel="icon" href="assets/img/escudo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261204c">
 </head>
-<body>
+<body class="pg-docentes">
 
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
   <!-- ============ CABECERA ============ -->
-  <header class="site-header is-page" data-header data-page>
+  <header class="site-header is-page" data-header>
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Inicio · IES Nuestra Señora de Alharilla">
         <img src="assets/img/escudo.webp" alt="Escudo del IES Nuestra Señora de Alharilla" width="44" height="62">
         <span class="brand-text">
           <strong>IES Nuestra Señora de Alharilla</strong>
-          <small>Per laborem et sapientiam</small>
+          <small>Porcuna · Jaén</small>
         </span>
       </a>
       <nav class="nav" data-nav aria-label="Principal">
-        <a href="index.html#noticias">Noticias</a>
-        <a href="alumnado.html">Alumnado</a>
-        <a href="familias.html">Familias</a>
-        <a href="docentes.html" aria-current="page">Docentes</a>
-        <a href="index.html#redes" class="nav-cta">Contacto y redes</a>
+        <a href="index.html#noticias">📰 Noticias</a>
+        <a href="alumnado.html">🎒 Alumnado</a>
+        <a href="familias.html">👨‍👩‍👧 Familias</a>
+        <a href="docentes.html" aria-current="page">🧑‍🏫 Docentes</a>
+        <a href="index.html#redes" class="nav-cta">¡Síguenos!</a>
       </nav>
       <button class="burger" data-burger aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -40,13 +40,15 @@
   <main id="contenido">
     <section class="page-hero">
       <div class="wrap">
-        <p class="crumbs"><a href="index.html">Inicio</a> / Docentes</p>
+        <p class="crumbs"><a href="index.html">← Inicio</a></p>
+        <span class="page-emoji">🧑‍🏫</span>
         <h1>Docentes</h1>
         <p>Información de interés para los docentes</p>
       </div>
+      <svg class="wave wave-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120-40 240-56 360-40s240 64 360 64 240-48 360-64 240 0 360 32v64H0z"/></svg>
     </section>
     <section class="wrap page-body">
-      <article class="card block reveal" id="recursos">
+      <article class="card block reveal" id="recursos" style="--accent: var(--mint)">
         <h2>Información para el profesorado</h2>
         <p>En esta sección se reúne la información de interés para los docentes del centro.</p>
         <div class="pending-note"><span>📎</span><span>El contenido de esta sección se está trasladando desde la web anterior.</span></div>
@@ -74,6 +76,8 @@
     </div>
   </footer>
 
-  <script defer src="main.js?v=20261204"></script>
+  <button class="to-top" data-to-top aria-label="Volver arriba">↑</button>
+
+  <script defer src="main.js?v=20261204c"></script>
 </body>
 </html>
