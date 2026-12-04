@@ -1082,3 +1082,20 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .ip-step ul, .ip-imp ul { margin: 0; padding-left: 18px; color: var(--ink); line-height: 1.6; }
 .ip-imp { margin: 0 0 20px; padding: 18px 20px; background: var(--sun-soft); border: 2px dashed #f3cd5c; border-radius: 18px; }
 .ip-imp h3 { margin: 0 0 8px; font-size: 1.1rem; color: #b07800; }
+/* punto de recogida */
+.cal-step { margin: 0 0 18px; }
+.cal-step h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 1.12rem; color: var(--navy); }
+.cal-step h3 span { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: .95rem; font-weight: 800; }
+.cal-step p { margin: 0 0 6px 44px; }
+.cal-ul { margin: 0 0 0 44px; padding-left: 18px; color: var(--ink); line-height: 1.7; }
+.cal-ul .cal-ul { margin: 2px 0 0; }
+.ipasen-btn { display: flex; align-items: center; gap: 16px; max-width: 380px; margin: 8px auto 26px; padding: 14px 20px 14px 14px; border-radius: 22px; background: linear-gradient(135deg, #1d6b40, #2cbd68); color: #fff; text-decoration: none; box-shadow: 0 6px 0 #14502f, 0 18px 30px -16px rgba(20,80,47,.6); transition: transform .35s var(--bounce), box-shadow .35s; }
+.ipasen-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 0 #14502f, 0 24px 34px -16px rgba(20,80,47,.6); }
+.ipasen-logo { width: 64px; height: 64px; flex: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.2)); }
+.ipasen-btn span { display: grid; flex: 1; }
+.ipasen-btn strong { font-size: 1.35rem; }
+.ipasen-btn small { font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .9; }
+.ipasen-btn b { font-size: 1.5rem; transition: transform .3s var(--bounce); }
+.ipasen-btn:hover b { transform: translateX(6px); }
+.cal .video { margin-top: 10px; }
+@media (max-width: 640px) { .cal-ul { margin-left: 8px; } .cal-step p { margin-left: 8px; } }
