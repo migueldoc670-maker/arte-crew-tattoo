@@ -910,3 +910,19 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 @media (max-width: 640px) { .er-cta { grid-template-columns: 1fr; text-align: center; } .er-cta img { max-width: 240px; margin: 0 auto; } .er-story { padding: 26px 18px; } .er-wordmark { height: 48px; } }
 .dd-panel .dd-group { display: flex; align-items: center; gap: 12px; padding: 9px 12px 4px; font-weight: 800; color: var(--navy); cursor: default; }
 .dd-panel .dd-group span { width: 30px; height: 30px; border-radius: 10px; background: var(--sky-soft); display: grid; place-items: center; font-size: 1rem; flex: none; }
+
+/* Jaén+ */
+.jm-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 26px; align-items: center; margin-bottom: 40px; }
+.jm-poster { display: block; border-radius: var(--radius); overflow: hidden; border: 6px solid #fff; box-shadow: var(--shadow); transform: rotate(-1.5deg); cursor: zoom-in; transition: transform .45s var(--bounce); }
+.jm-poster:hover { transform: rotate(0) scale(1.02); }
+.jm-poster img { display: block; width: 100%; height: auto; }
+.jm-facts { display: grid; gap: 12px; }
+.jm-facts span { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); color: var(--navy); font-weight: 700; transition: transform .35s var(--bounce); }
+.jm-facts span:nth-child(odd):hover { transform: translateX(6px) rotate(-1deg); }
+.jm-facts span:nth-child(even):hover { transform: translateX(6px) rotate(1deg); }
+.jm-facts b { display: grid; place-items: center; min-width: 54px; height: 44px; padding: 0 8px; border-radius: 14px; background: #ffe3da; color: #c2412a; font-weight: 900; font-variant-numeric: lining-nums; }
+.jm-story { border-top-color: var(--coral); }
+.jm-project { margin-top: 22px; padding: 20px; border-radius: 18px; background: var(--cream); border: 2px dashed #f3d3c8; }
+.jm-project .badge-year { margin-bottom: 8px; }
+.jm-project p { margin: 0 0 14px; color: var(--navy); }
+@media (max-width: 760px) { .jm-hero { grid-template-columns: 1fr; } }
