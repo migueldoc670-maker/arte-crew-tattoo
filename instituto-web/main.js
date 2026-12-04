@@ -272,6 +272,64 @@
     });
   }
 
+  /* Aviso de cookies (mismo texto que la web original) y contenido de terceros */
+  function initCookies() {
+    var KEY = "alharilla-cookies";
+    var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
+    var frames = document.querySelectorAll("iframe[data-src]");
+
+    function load(f) {
+      if (f.getAttribute("src")) return;
+      f.setAttribute("src", f.getAttribute("data-src"));
+      var ph = f.parentNode.querySelector(".consent-ph");
+      if (ph) ph.remove();
+    }
+    function placeholders() {
+      Array.prototype.forEach.call(frames, function (f) {
+        if (f.getAttribute("src") || f.parentNode.querySelector(".consent-ph")) return;
+        var ph = document.createElement("div");
+        ph.className = "consent-ph";
+        var who = f.getAttribute("data-consent") || "terceros";
+        ph.innerHTML = '<span class="consent-ico">' + (who === "YouTube" ? "▶️" : "🗺️") + '</span>' +
+          '<p>Este contenido de <strong>' + who + '</strong> puede usar cookies.</p>' +
+          '<button type="button" class="btn">Cargar ' + (who === "YouTube" ? "vídeo" : "mapa") + '</button>';
+        ph.querySelector("button").addEventListener("click", function () { load(f); });
+        f.parentNode.appendChild(ph);
+      });
+    }
+    function apply(v) {
+      if (v === "all") Array.prototype.forEach.call(frames, load);
+      else placeholders();
+    }
+
+    var bar = document.createElement("div");
+    bar.className = "cookie-bar";
+    bar.setAttribute("role", "dialog");
+    bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<button type="button" class="cookie-x" aria-label="Cerrar">×</button>' +
+      '<span class="cookie-ico" aria-hidden="true">🍪</span>' +
+      '<p>Utilizamos cookies para permitir un correcto funcionamiento y seguro en nuestra página web, y para ofrecer la mejor experiencia posible al usuario.</p>' +
+      '<div class="cookie-btns"><button type="button" class="btn cookie-min">Aceptar solo lo necesario</button>' +
+      '<button type="button" class="btn cookie-all">Aceptar todo</button></div>';
+    document.body.appendChild(bar);
+    var open = function () { bar.classList.add("is-open"); };
+    var close = function () { bar.classList.remove("is-open"); };
+    bar.querySelector(".cookie-min").addEventListener("click", function () { set("necessary"); apply("necessary"); close(); });
+    bar.querySelector(".cookie-all").addEventListener("click", function () { set("all"); apply("all"); close(); });
+    bar.querySelector(".cookie-x").addEventListener("click", function () { if (!get()) { set("necessary"); apply("necessary"); } close(); });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-cookies]");
+      if (!a) return;
+      e.preventDefault();
+      open();
+    });
+
+    var v = get();
+    apply(v === "all" ? "all" : "necessary");
+    if (!v) setTimeout(open, 600);
+  }
+
   function init() {
     document.documentElement.classList.remove("no-js");
     safe(initHeader, "header");
@@ -287,6 +345,7 @@
     safe(initLightbox, "lightbox");
     safe(initYear, "year");
     safe(initPending, "pending");
+    safe(initCookies, "cookies");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

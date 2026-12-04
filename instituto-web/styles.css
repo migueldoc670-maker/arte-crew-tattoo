@@ -1006,3 +1006,20 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
   .nav .nav-login { width: auto; height: auto; margin: 8px 0 0; padding: 12px 16px; border-radius: 14px; justify-content: center; }
   .nav .nav-login em { display: inline; font-weight: 800; font-size: 1rem; }
 }
+
+/* Aviso de cookies */
+.cookie-bar { position: fixed; left: 50%; bottom: 18px; z-index: 90; width: min(760px, calc(100% - 28px)); display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; padding: 20px 52px 20px 22px; border-radius: 22px; background: var(--navy); color: #fff; box-shadow: 0 18px 40px rgba(16,32,64,.35); transform: translate(-50%, 140%); opacity: 0; visibility: hidden; transition: transform .6s var(--bounce), opacity .3s, visibility .3s; }
+.cookie-bar.is-open { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+.cookie-ico { grid-row: span 2; font-size: 2.2rem; animation: bob 3s ease-in-out infinite; }
+.cookie-bar p { margin: 0; font-weight: 600; line-height: 1.5; }
+.cookie-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.cookie-btns .btn { border: 0; cursor: pointer; font: inherit; font-weight: 800; }
+.cookie-min { background: #fff !important; color: var(--navy) !important; box-shadow: 0 4px 0 #b9c6da !important; }
+.cookie-all { background: var(--sun) !important; color: var(--navy) !important; box-shadow: 0 4px 0 #e0a817 !important; }
+.cookie-x { position: absolute; right: 12px; top: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.cookie-x:hover { background: rgba(255,255,255,.25); }
+@media (max-width: 560px) { .cookie-bar { grid-template-columns: 1fr; padding: 18px 18px 18px; bottom: 10px; } .cookie-ico { grid-row: auto; font-size: 1.8rem; } .cookie-bar p { padding-right: 30px; } .cookie-btns .btn { flex: 1; justify-content: center; } }
+.consent-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; background: #e4f1fb; color: var(--navy); }
+.consent-ph p { margin: 0; font-weight: 600; }
+.consent-ph .btn { border: 0; cursor: pointer; font: inherit; font-weight: 800; }
+.consent-ico { font-size: 2.4rem; }
