@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205k">
+  <link rel="stylesheet" href="styles.css?v=20261205m">
 </head>
 <body class="pg-contacto">
 
@@ -92,11 +92,46 @@
       <svg class="wave wave-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120-40 240-56 360-40s240 64 360 64 240-48 360-64 240 0 360 32v64H0z"/></svg>
     </section>
     <section class="wrap article">
-      <article class="card block reveal" style="--accent: var(--coral)">
-        <h2>Datos de contacto</h2>
-        <p>Dirección, teléfono, correo electrónico y horario de atención del centro.</p>
-        <div class="pending-note"><span>📎</span><span>El contenido de este apartado se está trasladando desde la web anterior.</span></div>
-      </article>
+      <div class="ct-grid">
+        <div class="ct-map card reveal">
+          <iframe src="https://www.google.com/maps?q=IES+Nuestra+Se%C3%B1ora+de+Alharilla,+C%2F+Villadompardo,+23790+Porcuna,+Ja%C3%A9n&output=embed" title="Mapa: IES Nuestra Señora de Alharilla, Porcuna" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="ct-maps-btn" href="https://www.google.com/maps/search/?api=1&query=IES+Nuestra+Se%C3%B1ora+de+Alharilla+Porcuna" target="_blank" rel="noopener">Abrir en Maps ↗</a>
+        </div>
+        <div class="ct-list">
+          <a class="card ct-item reveal" href="https://www.google.com/maps/search/?api=1&query=IES+Nuestra+Se%C3%B1ora+de+Alharilla+Porcuna" target="_blank" rel="noopener" style="--accent: var(--coral); --soft: #ffece5">
+            <span class="ct-ico">📍</span>
+            <span><b>IES Nuestra Señora de Alharilla</b><small>C/ Villadompardo s/n, Porcuna, Jaén 23790</small></span>
+          </a>
+          <a class="card ct-item reveal" href="tel:+34671536014" style="--accent: var(--mint); --soft: #e2f5ec">
+            <span class="ct-ico">📞</span>
+            <span><b>(+34) 671 53 60 14</b><small>Toca para llamar</small></span>
+          </a>
+          <a class="card ct-item reveal" href="mailto:23700852.edu@juntadeandalucia.es" style="--accent: var(--sky); --soft: #e4f1fb">
+            <span class="ct-ico">✉️</span>
+            <span><b class="ct-mail">23700852.edu@juntadeandalucia.es</b><small>Toca para escribir un correo</small></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sec-title reveal">
+        <span class="badge-year">¿Hablamos?</span>
+        <h2>Contacta con nosotros</h2>
+      </div>
+      <form class="card ampa-form ct-form reveal" onsubmit="return false" aria-describedby="ct-soon">
+        <fieldset disabled>
+          <div class="af-row">
+            <label>Nombre<input type="text" autocomplete="off"></label>
+            <label>Email<input type="email" placeholder="@" autocomplete="off"></label>
+          </div>
+          <div class="af-row">
+            <label>Número de teléfono<input type="tel" autocomplete="off"></label>
+            <label>Fecha<input type="date"></label>
+          </div>
+          <label>Comentarios<textarea rows="5"></textarea></label>
+          <button class="btn" type="submit">Enviar <span>→</span></button>
+        </fieldset>
+        <p class="login-soon" id="ct-soon"><span>🛠️</span> El formulario se activará cuando la nueva web esté en funcionamiento. Mientras tanto, puedes escribir a 23700852.edu@juntadeandalucia.es</p>
+      </form>
       <div class="related reveal">
         <h3>También puedes</h3>
         <div class="related-grid">
@@ -129,6 +164,6 @@
 
   <button class="to-top" data-to-top aria-label="Volver arriba">↑</button>
 
-  <script defer src="main.js?v=20261205k"></script>
+  <script defer src="main.js?v=20261205m"></script>
 </body>
 </html>

@@ -981,3 +981,21 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .eq-note { margin-bottom: 0; padding: 12px 16px; border-radius: 14px; background: #eaf5e3; color: var(--navy) !important; }
 .bil-logo { width: 200px; height: auto; transition: transform .5s var(--bounce); }
 .becas:hover .bil-logo { transform: rotate(-4deg) scale(1.05); }
+
+/* Contacto */
+.ct-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 24px; align-items: stretch; margin-bottom: 50px; }
+.ct-map { position: relative; min-height: 380px; padding: 0; overflow: hidden; border: 6px solid #fff; }
+.ct-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ct-maps-btn { position: absolute; left: 14px; top: 14px; padding: 8px 14px; border-radius: 12px; background: #fff; box-shadow: var(--shadow); color: var(--navy); font-weight: 800; font-size: .9rem; text-decoration: none; }
+.ct-list { display: grid; gap: 16px; align-content: center; }
+.ct-item { display: flex; align-items: center; gap: 16px; padding: 20px; text-decoration: none; border-left: 6px solid var(--accent); transition: transform .4s var(--bounce); }
+.ct-item:hover { transform: translateX(6px) rotate(-.6deg); }
+.ct-ico { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 16px; background: var(--soft); font-size: 1.6rem; transform: rotate(-6deg); transition: transform .4s var(--bounce); }
+.ct-item:hover .ct-ico { transform: rotate(6deg) scale(1.08); }
+.ct-item b { display: block; color: var(--navy); font-size: 1.1rem; font-variant-numeric: lining-nums; }
+.ct-item small { color: var(--muted); font-weight: 600; font-variant-numeric: lining-nums; }
+.ct-mail { font-size: .98rem !important; word-break: break-all; }
+.ct-form { margin-left: 0; }
+@media (max-width: 860px) { .ct-grid { grid-template-columns: 1fr; } .ct-map { min-height: 300px; } }
+.ct-map { background: #e4f1fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23cfe2f3' stroke-width='2'/%3E%3C/svg%3E"); }
+.ct-form { border-top-color: var(--coral); }
