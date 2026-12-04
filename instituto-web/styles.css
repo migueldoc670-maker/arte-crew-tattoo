@@ -999,3 +999,10 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 @media (max-width: 860px) { .ct-grid { grid-template-columns: 1fr; } .ct-map { min-height: 300px; } }
 .ct-map { background: #e4f1fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23cfe2f3' stroke-width='2'/%3E%3C/svg%3E"); }
 .ct-form { border-top-color: var(--coral); }
+.nav .nav-login { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-left: 6px; width: 42px; height: 42px; padding: 0; border-radius: 50%; background: #fff; box-shadow: 0 3px 0 #d8e2ee; font-size: 1.1rem; }
+.nav .nav-login em { display: none; font-style: normal; }
+.nav .nav-login:hover { transform: translateY(-2px) rotate(-6deg); }
+@media (max-width: 1180px) {
+  .nav .nav-login { width: auto; height: auto; margin: 8px 0 0; padding: 12px 16px; border-radius: 14px; justify-content: center; }
+  .nav .nav-login em { display: inline; font-weight: 800; font-size: 1rem; }
+}
