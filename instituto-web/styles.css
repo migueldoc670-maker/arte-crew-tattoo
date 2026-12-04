@@ -292,7 +292,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .crumbs a { text-decoration: none; background: rgba(255,255,255,.2); padding: 5px 12px; border-radius: 999px; }
 .crumbs a:hover { background: rgba(255,255,255,.35); }
 .pg-alumnado { --hero-bg: var(--sky); }
-.pg-familias { --hero-bg: #e9a91a; }
+.pg-familias { --hero-bg: linear-gradient(135deg, #d99a5b 0%, #c97e4f 100%); }
 .pg-docentes { --hero-bg: var(--mint); }
 
 .page-body { padding: 40px 0 110px; display: grid; gap: 24px; }
