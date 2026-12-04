@@ -1074,3 +1074,11 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 /* no ampliar las imágenes por encima de su tamaño real */
 .nd-img { width: 100%; }
 .nd-poster { max-width: min(100%, 339px); }
+/* iPasen pasos */
+.ip-steps { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 14px; }
+.ip-step { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; background: var(--sky-soft); border-radius: 18px; }
+.ip-num { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--sky); color: #fff; font-weight: 800; font-size: 1.1rem; display: grid; place-items: center; box-shadow: 0 4px 0 #1f6a9e; }
+.ip-step h3 { margin: 4px 0 6px; font-size: 1.1rem; color: var(--navy); }
+.ip-step ul, .ip-imp ul { margin: 0; padding-left: 18px; color: var(--ink); line-height: 1.6; }
+.ip-imp { margin: 0 0 20px; padding: 18px 20px; background: var(--sun-soft); border: 2px dashed #f3cd5c; border-radius: 18px; }
+.ip-imp h3 { margin: 0 0 8px; font-size: 1.1rem; color: #b07800; }
