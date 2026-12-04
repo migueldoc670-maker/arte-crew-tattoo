@@ -96,7 +96,10 @@
     var dots = Array.prototype.map.call(cards, function (card, i) {
       var d = document.createElement("button");
       d.setAttribute("aria-label", "Noticia " + (i + 1));
-      d.addEventListener("click", function () { track.scrollTo({ left: card.offsetLeft - track.offsetLeft - 6, behavior: "smooth" }); });
+      d.addEventListener("click", function () {
+        var left = i === cards.length - 1 ? track.scrollWidth : card.offsetLeft - track.offsetLeft - 6;
+        track.scrollTo({ left: left, behavior: "smooth" });
+      });
       dotsBox.appendChild(d);
       return d;
     });
@@ -106,6 +109,9 @@
         var dist = Math.abs(c.offsetLeft - track.offsetLeft - track.scrollLeft);
         if (dist < best) { best = dist; idx = i; }
       });
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 8) idx = cards.length - 1;
+      else if (track.scrollLeft <= 8) idx = 0;
       dots.forEach(function (d, i) { d.classList.toggle("on", i === idx); });
     };
     update();
