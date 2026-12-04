@@ -926,3 +926,17 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .jm-project .badge-year { margin-bottom: 8px; }
 .jm-project p { margin: 0 0 14px; color: var(--navy); }
 @media (max-width: 760px) { .jm-hero { grid-template-columns: 1fr; } }
+
+/* Movilidades */
+.mov { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 30px; padding: 26px; margin: 30px 0; border-top: 6px solid var(--accent); align-items: start; }
+.mov-rev .mov-imgs { order: 2; }
+.mov-imgs { display: grid; gap: 14px; }
+.mov-img { position: relative; display: block; border-radius: 18px; overflow: hidden; cursor: zoom-in; box-shadow: 0 10px 24px rgba(31,58,104,.15); }
+.mov-img img { display: block; width: 100%; height: auto; transition: transform .8s ease; }
+.mov-img:hover img { transform: scale(1.05); }
+.mov-pin { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.93); color: var(--navy); font-weight: 800; font-size: .85rem; }
+.mov-body h3 { margin: 0 0 12px; font-size: clamp(1.25rem, 2.4vw, 1.55rem); color: var(--navy); }
+.mov-body p { color: var(--muted); }
+.mov-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.mov-facts span { padding: 6px 12px; border-radius: 999px; background: var(--cream); border: 2px solid #f0e6d2; color: var(--navy); font-weight: 700; font-size: .88rem; font-variant-numeric: lining-nums; }
+@media (max-width: 860px) { .mov { grid-template-columns: 1fr; padding: 18px; } .mov-rev .mov-imgs { order: 0; } }
