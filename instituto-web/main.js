@@ -6,6 +6,28 @@
     try { fn(); } catch (e) { if (window.console) console.warn("[init] " + name + " falló:", e); }
   }
 
+  // ---------- Modo oscuro ----------
+  function initTheme() {
+    var root = document.documentElement;
+    var btns = document.querySelectorAll("[data-theme-toggle]");
+    function sync() {
+      var dark = root.classList.contains("dark");
+      btns.forEach(function (b) {
+        b.setAttribute("aria-label", dark ? "Activar modo claro" : "Activar modo oscuro");
+        b.setAttribute("aria-pressed", dark ? "true" : "false");
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var dark = root.classList.toggle("dark");
+        try { localStorage.setItem("alharilla-tema", dark ? "dark" : "light"); } catch (e) {}
+        sync();
+      });
+    });
+    sync();
+  }
+
+
   /* Cabecera: fondo sólido al hacer scroll */
   function initHeader() {
     var header = document.querySelector("[data-header]");
@@ -332,6 +354,7 @@
 
   function init() {
     document.documentElement.classList.remove("no-js");
+    safe(initTheme, "theme");
     safe(initHeader, "header");
     safe(initMenu, "menu");
     safe(initDropdowns, "dropdowns");
