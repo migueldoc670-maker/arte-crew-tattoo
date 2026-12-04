@@ -30,6 +30,33 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
 
+  /* Menús desplegables (clic en móvil y en ordenador; hover en ordenador por CSS) */
+  function initDropdowns() {
+    var dds = Array.prototype.slice.call(document.querySelectorAll(".dd"));
+    if (!dds.length) return;
+    var closeAll = function (except) {
+      dds.forEach(function (dd) {
+        if (dd === except) return;
+        dd.classList.remove("open");
+        var b = dd.querySelector(".dd-btn"); if (b) b.setAttribute("aria-expanded", "false");
+      });
+    };
+    dds.forEach(function (dd) {
+      var btn = dd.querySelector(".dd-btn");
+      if (!btn) return;
+      if (dd.querySelector('[aria-current="page"]')) dd.classList.add("has-current");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = !dd.classList.contains("open");
+        closeAll(open ? dd : null);
+        dd.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".dd")) closeAll(null); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(null); });
+  }
+
   /* Aparición al entrar en pantalla (con red de seguridad) */
   function initReveal() {
     var items = Array.prototype.slice.call(document.querySelectorAll(".reveal, .pop"));
@@ -197,6 +224,7 @@
     document.documentElement.classList.remove("no-js");
     safe(initHeader, "header");
     safe(initMenu, "menu");
+    safe(initDropdowns, "dropdowns");
     safe(initReveal, "reveal");
     safe(initCounters, "counters");
     safe(initNews, "news");
