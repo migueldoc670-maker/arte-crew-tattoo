@@ -179,6 +179,20 @@
     });
   }
 
+  /* Botones de compartir con la dirección de la página actual */
+  function initShare() {
+    var links = document.querySelectorAll("[data-share]");
+    if (!links.length) return;
+    var url = encodeURIComponent(location.href);
+    var text = encodeURIComponent(document.title);
+    var map = {
+      fb: "https://www.facebook.com/sharer/sharer.php?u=" + url,
+      x: "https://twitter.com/intent/tweet?url=" + url + "&text=" + text,
+      wa: "https://wa.me/?text=" + text + "%20" + url
+    };
+    Array.prototype.forEach.call(links, function (a) { a.href = map[a.getAttribute("data-share")] || "#"; });
+  }
+
   function init() {
     document.documentElement.classList.remove("no-js");
     safe(initHeader, "header");
@@ -189,6 +203,7 @@
     safe(initParallax, "parallax");
     safe(initDoodles, "doodles");
     safe(initToTop, "to-top");
+    safe(initShare, "share");
     safe(initYear, "year");
     safe(initPending, "pending");
   }
