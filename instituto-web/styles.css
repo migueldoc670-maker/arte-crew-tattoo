@@ -1059,3 +1059,15 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .nd-list li { position: relative; padding: 10px 14px 10px 44px; background: var(--coral-soft); border-radius: 14px; color: var(--ink); }
 .nd-list li::before { content: "✓"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 800; display: grid; place-items: center; }
 @media (max-width: 640px) { .nd { padding: 24px 20px; } }
+.nd-dl-top { margin: 0 0 26px; }
+.nd-poster { max-width: 380px; }
+.nd-sub { font-size: 1.2rem; color: var(--accent); margin: 26px 0 10px; text-transform: none; }
+.ol-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 10px; }
+.ol-list li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: var(--mint-soft); border-radius: 14px; color: var(--ink); }
+.ol-ico { flex: none; font-size: 1.2rem; line-height: 1.4; }
+.ol-list li div { min-width: 0; }
+.ol-list strong { display: block; }
+.ol-list a { color: var(--sky); font-weight: 600; word-break: break-all; font-size: .92rem; }
+.ol-list a:hover { text-decoration: underline; }
+.ol-tips { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ol-tips li { background: var(--cream); align-items: center; }
