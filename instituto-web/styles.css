@@ -727,3 +727,20 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .doc-dl small { opacity: .8; font-size: .75em; }
 @media (max-width: 960px) { .docs { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .docs { grid-template-columns: 1fr; } .doc { max-width: 420px; margin: 0 auto; } }
+
+/* Planes y programas */
+.progs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin: 30px 0 56px; }
+.prog { position: relative; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border-bottom: 5px solid var(--accent); transition: transform .45s var(--bounce), box-shadow .3s; }
+.prog:nth-child(odd):hover { transform: translateY(-8px) rotate(-1.2deg); }
+.prog:nth-child(even):hover { transform: translateY(-8px) rotate(1.2deg); }
+.prog-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.prog-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+.prog:hover .prog-img img { transform: scale(1.08); }
+.prog-ico { position: absolute; right: 12px; bottom: -22px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: #fff; box-shadow: 0 6px 16px rgba(31,58,104,.18); font-size: 1.5rem; transform: rotate(8deg); transition: transform .45s var(--bounce); z-index: 1; }
+.prog-img { overflow: visible; }
+.prog-img img { border-radius: 0; }
+.prog:hover .prog-ico { transform: rotate(-8deg) scale(1.12); }
+.prog h3 { margin: 0; padding: 18px 70px 18px 18px; font-size: 1.05rem; line-height: 1.3; color: var(--navy); }
+.prog h3 small { display: block; margin-top: 3px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+@media (max-width: 1100px) { .progs { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .progs { grid-template-columns: repeat(2, 1fr); gap: 14px; } .prog h3 { padding: 16px 12px 14px; font-size: .95rem; } .prog-ico { width: 40px; height: 40px; font-size: 1.2rem; bottom: -18px; } }
