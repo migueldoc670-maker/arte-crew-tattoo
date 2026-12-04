@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef4fb"/><stop offset="1" stop-color="#e3ecf6"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="80" r="120" fill="#dbe7f4"/>
+  <circle cx="90" cy="360" r="110" fill="#e8eef6"/>
+  <g fill="#c9d8ea"><circle cx="70" cy="70" r="5"/><circle cx="110" cy="50" r="3"/><circle cx="580" cy="300" r="4"/><circle cx="600" cy="250" r="3"/></g>
+  <ellipse cx="320" cy="350" rx="190" ry="16" fill="#1f3a68" opacity=".1"/>
+  <!-- libro inferior -->
+  <g transform="translate(150 290)">
+    <rect width="330" height="52" rx="8" fill="#1f3a68"/>
+    <rect x="18" y="8" width="300" height="36" rx="4" fill="#f6f1e7"/>
+    <path d="M18 20h300M18 32h300" stroke="#e2d9c6" stroke-width="2"/>
+    <rect width="40" height="52" rx="8" fill="#16305a"/>
+    <rect x="60" y="0" width="10" height="52" fill="#dcae5a"/>
+  </g>
+  <!-- libro 2 -->
+  <g transform="translate(175 242) rotate(-2 140 24)">
+    <rect width="290" height="48" rx="8" fill="#3cb98b"/>
+    <rect x="16" y="7" width="264" height="34" rx="4" fill="#fbf8f2"/>
+    <path d="M16 19h264M16 30h264" stroke="#e7e0d0" stroke-width="2"/>
+    <rect width="36" height="48" rx="8" fill="#2a9670"/>
+    <rect x="232" y="0" width="12" height="48" fill="#fff" opacity=".7"/>
+  </g>
+  <!-- libro 3 -->
+  <g transform="translate(160 196) rotate(1.5 150 23)">
+    <rect width="310" height="46" rx="8" fill="#c97e4f"/>
+    <rect x="16" y="7" width="284" height="32" rx="4" fill="#f6f1e7"/>
+    <path d="M16 18h284M16 28h284" stroke="#e2d9c6" stroke-width="2"/>
+    <rect width="36" height="46" rx="8" fill="#a9643b"/>
+  </g>
+  <!-- libro 4 -->
+  <g transform="translate(190 152) rotate(-3 130 22)">
+    <rect width="262" height="44" rx="8" fill="#2f86c4"/>
+    <rect x="15" y="7" width="240" height="30" rx="4" fill="#fbf8f2"/>
+    <path d="M15 17h240M15 27h240" stroke="#e7e0d0" stroke-width="2"/>
+    <rect width="34" height="44" rx="8" fill="#1f6aa3"/>
+    <rect x="48" y="0" width="8" height="44" fill="#dcae5a"/>
+  </g>
+  <!-- libro abierto arriba -->
+  <g transform="translate(222 70)">
+    <path d="M100 80 C70 66 30 64 0 72 L0 8 C30 0 70 2 100 16 Z" fill="#fff" stroke="#1f3a68" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M100 80 C130 66 170 64 200 72 L200 8 C170 0 130 2 100 16 Z" fill="#fff" stroke="#1f3a68" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M100 16v64" stroke="#1f3a68" stroke-width="4"/>
+    <path d="M18 26c22-5 44-4 66 4M18 40c22-5 44-4 66 4M18 54c22-5 44-4 66 4" stroke="#b9c8dc" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M116 30c22-8 44-9 66-4M116 44c22-8 44-9 66-4M116 58c22-8 44-9 66-4" stroke="#b9c8dc" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- lápiz -->
+  <g transform="translate(470 120) rotate(35)">
+    <rect width="22" height="150" rx="4" fill="#dcae5a" stroke="#1f3a68" stroke-width="4"/>
+    <path d="M0 150 L11 182 L22 150 Z" fill="#f3dfb8" stroke="#1f3a68" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M7 170 L11 182 L15 170 Z" fill="#1f3a68"/>
+    <rect y="-14" width="22" height="18" rx="4" fill="#ff7a8a" stroke="#1f3a68" stroke-width="4"/>
+  </g>
+  <!-- estrellas -->
+  <g fill="#dcae5a"><path d="M150 110l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z"/><path d="M520 330l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1z"/></g>
+</svg>
