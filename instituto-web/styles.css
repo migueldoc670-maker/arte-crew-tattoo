@@ -1099,3 +1099,8 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .ipasen-btn:hover b { transform: translateX(6px); }
 .cal .video { margin-top: 10px; }
 @media (max-width: 640px) { .cal-ul { margin-left: 8px; } .cal-step p { margin-left: 8px; } }
+/* tutorías */
+.tut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 6px 0 8px; }
+.tut-box { padding: 4px 20px 16px; background: var(--sun-soft); border-radius: 18px; }
+.tut-box .cal-ul { margin-left: 0; }
+.tut-box p { margin-bottom: 8px; }
