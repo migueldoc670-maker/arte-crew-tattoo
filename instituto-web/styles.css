@@ -21,8 +21,9 @@
   --muted: #5f6b80;
   --radius: 28px;
   --shadow: 0 2px 0 rgba(31,58,104,.06), 0 16px 34px -16px rgba(31,58,104,.28);
-  --round: "Fredoka", "Nunito", system-ui, sans-serif;
-  --sans: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --round: "Raleway", system-ui, sans-serif;
+  --fun: "Sniglet", "Raleway", system-ui, sans-serif;
+  --sans: "Raleway", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --bounce: cubic-bezier(.34, 1.56, .64, 1);
   --header-h: 78px;
 }
@@ -39,7 +40,8 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--round); line-height: 1.1; margin: 0; font-weight: 700; }
-h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); color: var(--navy); }
+body { font-variant-numeric: oldstyle-nums; }
+h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
 .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
 
 .skip { position: absolute; left: -999px; top: 8px; background: var(--sun); color: var(--navy); padding: 8px 14px; border-radius: 10px; z-index: 100; font-weight: 700; }
@@ -97,7 +99,7 @@ h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); color: var(--navy); }
 .hero-content { position: relative; z-index: 2; }
 
 .hello { display: inline-block; margin: 0 0 18px; padding: 9px 18px; border-radius: 999px; background: var(--sun); color: var(--navy); font-weight: 800; transform: rotate(-3deg); box-shadow: 0 5px 0 #e0a817; }
-.hero-title { font-size: clamp(2.8rem, 8.5vw, 6.4rem); font-weight: 700; text-shadow: 0 6px 30px rgba(0,0,0,.25); }
+.hero-title { font-size: clamp(2.6rem, 8vw, 6rem); font-weight: 900; letter-spacing: -.02em; text-shadow: 0 6px 30px rgba(0,0,0,.25); }
 .hero-title .w { display: inline-block; opacity: 0; transform: translateY(50px) rotate(6deg) scale(.8); animation: wordIn .9s var(--bounce) forwards; }
 .hero-title .w:nth-child(1) { animation-delay: .15s; } .hero-title .w:nth-child(2) { animation-delay: .27s; } .hero-title .w:nth-child(3) { animation-delay: .39s; }
 .hero-title .w:nth-child(5) { animation-delay: .55s; } .hero-title .w:nth-child(6) { animation-delay: .67s; }
@@ -145,7 +147,7 @@ h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); color: var(--navy); }
 /* ---------------- Cinta ---------------- */
 .ribbon { background: var(--sky); color: #fff; overflow: hidden; padding: 6px 0 22px; position: relative; z-index: 3; }
 .ribbon-track { display: flex; width: max-content; gap: 30px; align-items: center; animation: marquee 34s linear infinite; }
-.ribbon span { font-family: var(--round); font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 600; white-space: nowrap; }
+.ribbon span { font-family: var(--fun); font-size: clamp(1.4rem, 3.2vw, 2.2rem); font-weight: 400; text-transform: uppercase; white-space: nowrap; }
 .ribbon i { color: var(--sun); font-style: normal; font-size: 1.4rem; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -160,7 +162,7 @@ h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); color: var(--navy); }
 .stat:nth-child(even):hover { transform: translateY(-6px) rotate(2deg); }
 .stat-emoji { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--bg); font-size: 1.7rem; margin-bottom: 8px; }
 .stat:hover .stat-emoji { animation: wiggle .6s ease; }
-.stat b { display: block; font-family: var(--round); font-size: clamp(2.6rem, 5.5vw, 3.8rem); font-weight: 700; color: var(--fg); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat b { display: block; font-family: var(--round); font-size: clamp(2.6rem, 5.5vw, 3.8rem); font-weight: 700; color: var(--fg); line-height: 1; font-weight: 900; font-variant-numeric: lining-nums tabular-nums; }
 .stat-label { display: block; margin-top: 8px; font-size: .9rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .s-sky { --bg: var(--sky-soft); --fg: var(--sky); --edge: #bcdcf3; }
 .s-coral { --bg: var(--coral-soft); --fg: var(--coral); --edge: #ffc9b8; }
