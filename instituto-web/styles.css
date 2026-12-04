@@ -883,3 +883,5 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .ampa-form .btn { justify-self: start; }
 .ampa-form fieldset[disabled] .btn { opacity: .6; cursor: not-allowed; }
 @media (max-width: 760px) { .ampa-intro, .af-row { grid-template-columns: 1fr; } .ampa-poster { max-width: 340px; margin: 0 auto; } .ampa-letter, .ampa-form { padding: 22px 18px; } }
+.etw { border-top-color: var(--sky); }
+.etw .becas-ico { background: #e4f1fb; }
