@@ -956,3 +956,18 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .mov-flag { position: absolute; right: 22px; top: -24px; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); font-size: 1.8rem; transform: rotate(8deg); animation: bob 3.5s ease-in-out infinite; }
 .jm9-quote { margin: 30px 0; border-left-color: var(--coral); background: #ffece5; font-size: clamp(1.1rem, 2.2vw, 1.35rem); }
 @media (max-width: 860px) { .jm9-grid { grid-template-columns: 1fr; } .jm9-intro { grid-template-columns: 1fr; } .jm9-photo { max-width: 240px; margin: 0 auto; } .mov-card { padding: 22px 18px; } }
+
+/* Jaén+ X */
+.jm10-banner { display: block; width: min(780px, 100%); height: auto; margin: 0 auto 30px; border-radius: 16px; box-shadow: var(--shadow); }
+.news-card { max-width: 920px; margin: 0 auto 30px; padding: 30px; border-top: 6px solid var(--accent); }
+.news-date { display: block; width: fit-content; margin-bottom: 10px; padding: 6px 14px; border-radius: 999px; background: var(--cream); border: 2px solid #f0e6d2; color: var(--navy); font-weight: 800; font-size: .9rem; font-variant-numeric: lining-nums; }
+.news-card h2 { margin: 0 0 16px; color: var(--navy); font-size: clamp(1.35rem, 2.8vw, 1.8rem); text-transform: none; }
+.news-card p { color: var(--muted); }
+.news-card p strong { color: var(--navy); }
+.jm10-congrats { margin-top: 22px; }
+.jm10-gallery { grid-template-columns: 1fr 1fr; margin: 6px 0 18px; }
+.jm10-gallery .g-item img { aspect-ratio: 4 / 3; position: static; }
+.jm10-names { margin: 0 0 16px; }
+.jm10-names li { background: #e4f1fb; font-size: .95rem; }
+.jm10-luck { font-family: var(--round); font-weight: 800; font-size: 1.3rem; color: var(--navy) !important; margin-bottom: 0; }
+@media (max-width: 640px) { .news-card { padding: 22px 16px; } .jm10-gallery { grid-template-columns: 1fr; } }
