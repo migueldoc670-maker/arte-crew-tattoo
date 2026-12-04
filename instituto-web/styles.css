@@ -1023,3 +1023,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .consent-ph p { margin: 0; font-weight: 600; }
 .consent-ph .btn { border: 0; cursor: pointer; font: inherit; font-weight: 800; }
 .consent-ico { font-size: 2.4rem; }
+/* personajes de los pilares */
+.pillar-emoji { width: 104px; height: 104px; border-radius: 30px; }
+.pillar-char { width: 88%; height: 88%; display: block; }
+@media (max-width: 640px) { .pillar-emoji { width: 88px; height: 88px; } }
