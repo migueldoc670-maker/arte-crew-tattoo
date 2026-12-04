@@ -17,14 +17,32 @@
         b.setAttribute("aria-pressed", dark ? "true" : "false");
       });
     }
+    function wanted() {
+      var t = null;
+      try { t = localStorage.getItem("alharilla-tema"); } catch (e) {}
+      if (t === "dark") return true;
+      if (t === "light") return false;
+      return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+    function apply(dark) {
+      if (root.classList.contains("dark") === dark) { sync(); return; }
+      root.classList.add("theme-switching");
+      root.classList.toggle("dark", dark);
+      sync();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("theme-switching"); }); });
+    }
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
-        var dark = root.classList.toggle("dark");
+        var dark = !root.classList.contains("dark");
         try { localStorage.setItem("alharilla-tema", dark ? "dark" : "light"); } catch (e) {}
-        sync();
+        apply(dark);
       });
     });
-    sync();
+    /* al volver atrás o cambiar en otra pestaña, aplicar el tema guardado sin recargar */
+    window.addEventListener("pageshow", function () { apply(wanted()); });
+    window.addEventListener("storage", function (e) { if (e.key === "alharilla-tema") apply(wanted()); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) apply(wanted()); });
+    apply(wanted());
   }
 
 
@@ -32,7 +50,11 @@
   function initHeader() {
     var header = document.querySelector("[data-header]");
     if (!header) return;
-    var onScroll = function () { header.classList.toggle("is-solid", window.scrollY > 40); };
+    var solid = null;
+    var onScroll = function () {
+      var now = window.scrollY > 40;
+      if (now !== solid) { solid = now; header.classList.toggle("is-solid", now); }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
@@ -164,7 +186,11 @@
       dots.forEach(function (d, i) { d.classList.toggle("on", i === idx); });
     };
     update();
-    track.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
+    var nt = false;
+    track.addEventListener("scroll", function () {
+      if (nt) return; nt = true;
+      requestAnimationFrame(function () { update(); nt = false; });
+    }, { passive: true });
   }
 
   /* Dibujitos que se mueven un poco con el ratón */
@@ -172,21 +198,42 @@
     var box = document.querySelector("[data-doodles]");
     if (!box || !window.matchMedia("(hover: hover)").matches) return;
     var items = box.querySelectorAll(".doodle");
+    var mx = 0, my = 0, ticking = false;
     window.addEventListener("mousemove", function (e) {
-      var x = (e.clientX / window.innerWidth - 0.5) * 2;
-      var y = (e.clientY / window.innerHeight - 0.5) * 2;
-      Array.prototype.forEach.call(items, function (el, i) {
-        var depth = 8 + (i % 4) * 7;
-        el.style.translate = (x * depth) + "px " + (y * depth) + "px";
+      mx = e.clientX; my = e.clientY;
+      if (ticking || window.scrollY > window.innerHeight) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var x = (mx / window.innerWidth - 0.5) * 2;
+        var y = (my / window.innerHeight - 0.5) * 2;
+        Array.prototype.forEach.call(items, function (el, i) {
+          var depth = 8 + (i % 4) * 7;
+          el.style.translate = (x * depth).toFixed(1) + "px " + (y * depth).toFixed(1) + "px";
+        });
+        ticking = false;
       });
     }, { passive: true });
+  }
+
+  /* Pausar animaciones que no se ven (menos trabajo = más fluido) */
+  function initPause() {
+    if (!("IntersectionObserver" in window)) return;
+    var els = document.querySelectorAll(".hero, .ribbon, .social, .page-hero");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle("is-off", !en.isIntersecting); });
+    }, { rootMargin: "100px" });
+    Array.prototype.forEach.call(els, function (el) { io.observe(el); });
   }
 
   /* Botón volver arriba */
   function initToTop() {
     var btn = document.querySelector("[data-to-top]");
     if (!btn) return;
-    window.addEventListener("scroll", function () { btn.classList.toggle("show", window.scrollY > 700); }, { passive: true });
+    var shown = null;
+    window.addEventListener("scroll", function () {
+      var now = window.scrollY > 700;
+      if (now !== shown) { shown = now; btn.classList.toggle("show", now); }
+    }, { passive: true });
     btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
@@ -199,6 +246,7 @@
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
+        if (window.scrollY > window.innerHeight * 1.2) { ticking = false; return; }
         var y = Math.min(window.scrollY, window.innerHeight);
         img.style.translate = "0 " + (y * 0.18) + "px";
         ticking = false;
@@ -356,6 +404,7 @@
     document.documentElement.classList.remove("no-js");
     safe(initTheme, "theme");
     safe(initHeader, "header");
+    safe(initPause, "pause");
     safe(initMenu, "menu");
     safe(initDropdowns, "dropdowns");
     safe(initReveal, "reveal");
