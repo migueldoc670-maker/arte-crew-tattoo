@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204o">
+  <link rel="stylesheet" href="styles.css?v=20261204p">
 </head>
 <body class="pg-docentes">
 
@@ -92,10 +92,23 @@
       <svg class="wave wave-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120-40 240-56 360-40s240 64 360 64 240-48 360-64 240 0 360 32v64H0z"/></svg>
     </section>
     <section class="wrap page-body">
-      <article class="card block reveal" id="recursos" style="--accent: var(--mint)">
-        <h2>Información para el profesorado</h2>
-        <p>En esta sección se reúne la información de interés para los docentes del centro.</p>
-        <div class="pending-note"><span>📎</span><span>El contenido de esta sección se está trasladando desde la web anterior.</span></div>
+      <article class="card login-card reveal" id="documentos-profesorado">
+        <div class="login-side">
+          <span class="login-lock">🔒</span>
+          <span class="badge-year">Documentos profesorado</span>
+          <h2>Esta página solo está disponible para usuarios registrados</h2>
+          <p>Esta página es privada disponible solo para usuarios registrados. Regístrate o crea una nueva cuenta para acceder al contenido.</p>
+        </div>
+        <form class="login-form" onsubmit="return false" aria-describedby="login-soon">
+          <fieldset disabled>
+            <label for="lg-email">Email</label>
+            <div class="lg-field"><span>@</span><input id="lg-email" type="email" placeholder="nombre@ejemplo.es" autocomplete="off"></div>
+            <label for="lg-pass">Contraseña</label>
+            <div class="lg-field"><span>🔑</span><input id="lg-pass" type="password" placeholder="••••••••" autocomplete="off"></div>
+            <button class="btn" type="submit">Entrar <span>→</span></button>
+          </fieldset>
+          <p class="login-soon" id="login-soon"><span>🛠️</span> El acceso privado del profesorado se activará cuando la nueva web esté en funcionamiento.</p>
+        </form>
       </article>
     </section>
   </main>
@@ -123,6 +136,6 @@
 
   <button class="to-top" data-to-top aria-label="Volver arriba">↑</button>
 
-  <script defer src="main.js?v=20261204o"></script>
+  <script defer src="main.js?v=20261204p"></script>
 </body>
 </html>
