@@ -979,3 +979,5 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .eq-word { margin-top: 6px; font-weight: 900; font-size: clamp(2rem, 5vw, 2.8rem); color: #1f4f96; letter-spacing: -.01em; line-height: 1; }
 .eq-tag { font-weight: 700; letter-spacing: .28em; text-transform: uppercase; font-size: .85rem; color: #4a5a72; margin-bottom: 12px; }
 .eq-note { margin-bottom: 0; padding: 12px 16px; border-radius: 14px; background: #eaf5e3; color: var(--navy) !important; }
+.bil-logo { width: 200px; height: auto; transition: transform .5s var(--bounce); }
+.becas:hover .bil-logo { transform: rotate(-4deg) scale(1.05); }
