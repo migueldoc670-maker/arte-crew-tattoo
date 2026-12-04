@@ -887,3 +887,9 @@ h2 { font-size: clamp(2rem, 5vw, 3.3rem); color: #24519a; font-weight: 800; text
 .etw .becas-ico { background: #e4f1fb; }
 .etw-logo { width: min(380px, 80%); height: auto; padding: 22px 26px; border-radius: 22px; background: #f3f7fc; transition: transform .5s var(--bounce); }
 .etw:hover .etw-logo { transform: scale(1.05) rotate(-1.5deg); }
+.becas-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px; width: 100%; }
+.becas-logos img { height: 96px; width: auto; max-width: 100%; padding: 14px 18px; border-radius: 18px; background: #fff; border: 2px solid #f0e6d2; object-fit: contain; transition: transform .45s var(--bounce); }
+.becas-logos img:first-child { height: 96px; padding: 18px; }
+.becas:hover .becas-logos img:first-child { transform: rotate(-1.5deg) scale(1.03); }
+.becas:hover .becas-logos img:last-child { transform: rotate(1.5deg) scale(1.03); }
+@media (max-width: 520px) { .becas-logos img { height: 78px; } }
