@@ -35,3 +35,21 @@
 
 Options -Indexes
 ErrorDocument 404 /index.html
+
+# ---- Seguridad (se aplica cuando la web esté en un servidor Apache propio) ----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Ningún archivo oculto (.git, .env, .htaccess...) a la vista
+  RewriteRule (^|/)\. - [F]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always unset X-Powered-By
+</IfModule>
+ServerSignature Off

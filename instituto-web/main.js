@@ -6,6 +6,19 @@
     try { fn(); } catch (e) { if (window.console) console.warn("[init] " + name + " falló:", e); }
   }
 
+  // ---------- Seguridad ----------
+  // Evita que otra web cargue esta dentro de un marco invisible (clickjacking).
+  if (window.top !== window.self) {
+    document.documentElement.style.display = "none";
+    try { window.top.location = window.self.location.href; } catch (e) {}
+  }
+  // Formularios aún sin servicio: no envían nada a ningún sitio.
+  function initForms() {
+    Array.prototype.forEach.call(document.querySelectorAll("form.login-form, form.ampa-form"), function (f) {
+      f.addEventListener("submit", function (e) { e.preventDefault(); });
+    });
+  }
+
   // ---------- Modo oscuro ----------
   function initTheme() {
     var root = document.documentElement;
@@ -360,7 +373,7 @@
         if (f.getAttribute("src") || f.parentNode.querySelector(".consent-ph")) return;
         var ph = document.createElement("div");
         ph.className = "consent-ph";
-        var who = f.getAttribute("data-consent") || "terceros";
+        var who = f.getAttribute("data-consent") === "YouTube" ? "YouTube" : "Google Maps";
         ph.innerHTML = '<span class="consent-ico">' + (who === "YouTube" ? "▶️" : "🗺️") + '</span>' +
           '<p>Este contenido de <strong>' + who + '</strong> puede usar cookies.</p>' +
           '<button type="button" class="btn">Cargar ' + (who === "YouTube" ? "vídeo" : "mapa") + '</button>';
@@ -402,6 +415,7 @@
 
   function init() {
     document.documentElement.classList.remove("no-js");
+    safe(initForms, "forms");
     safe(initTheme, "theme");
     safe(initHeader, "header");
     safe(initPause, "pause");
